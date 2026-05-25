@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing settings and personal info.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "User's email address"
+        },
+        "name": {
+          "type": "string"
+        },
+        "date_of_birth": {
+          "type": "string",
+          "format": "date",
+          "description": "User's birth date"
+        },
+        "custom_cycle_length": {
+          "type": ["number", "null"]
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp"
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Timestamp"
+        }
+      },
+      "required": ["email", "name", "createdAt", "updatedAt"]
+    },
+    "Cycle": {
+      "title": "Cycle",
+      "description": "A menstrual cycle record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date",
+          "description": "YYYY-MM-DD"
+        },
+        "end_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "cycle_length": {
+          "type": ["number", "null"]
+        },
+        "notes": {
+          "type": ["string", "null"]
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "number"
+        }
+      },
+      "required": ["userId", "start_date", "createdAt", "updatedAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "A daily symptom and flow log.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "YYYY-MM-DD"
+        },
+        "flow_intensity": {
+          "type": ["string", "null"],
+          "enum": ["light", "medium", "heavy", "spotting", null]
+        },
+        "symptoms": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "mood": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "cramp_scale": {
+          "type": ["number", "null"]
+        },
+        "stress_scale": {
+          "type": ["number", "null"]
+        },
+        "sleep_quality": {
+          "type": ["number", "null"]
+        },
+        "notes": {
+          "type": ["string", "null"]
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "number"
+        }
+      },
+      "required": ["userId", "date", "symptoms", "mood", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile."
+    },
+    "/users/{userId}/cycles/{cycleId}": {
+      "schema": { "$ref": "#/entities/Cycle" },
+      "description": "User's menstrual cycles."
+    },
+    "/users/{userId}/logs/{logId}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "User's daily logs."
+    }
+  }
+}

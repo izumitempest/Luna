@@ -1,0 +1,6 @@
+{
+  "name": "Luna",
+  "description": "A warm, human, and confident period tracking web app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

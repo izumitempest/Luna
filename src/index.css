@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;500;600&family=Fraunces:opsz,wght@9..144,400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FDFAF7;
+  --color-surface: #FFFFFF;
+  --color-ink-primary: #1A1A1A;
+  --color-ink-secondary: #7A7067;
+  
+  --color-phase-mens: #E8706A;
+  --color-phase-fert: #D4956A;
+  --color-phase-lute: #9B8EC4;
+  --color-phase-foll: #7BAF9E;
+  --color-primary: #C2715E;
+  
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+}
